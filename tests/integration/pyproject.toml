@@ -1,0 +1,54 @@
+[project]
+name = "aws-guardrail-integration-tests"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3>=1.42",
+    "moto[all,server]>=5.1",
+    "pytest>=9,<10",
+    "pytest-xdist>=3",
+    "pyyaml>=6",
+    "filelock>=3.20",
+    "requests>=2.32",
+    "cryptography>=44",
+    "nanoidp>=1.2.3",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.0",
+    "ruff>=0.14.0",
+    "types-boto3[s3,ec2,iam,dynamodb,sts,sqs,sns,lambda,logs,events,kinesis,kms,secretsmanager,ssm,rds,redshift,ecs,route53,cloudfront,cloudformation,autoscaling,elasticache,stepfunctions,acm,cognito-idp,cognito-identity,glue,config,codebuild,emr,sagemaker,athena,batch,eks,glacier,guardduty,opensearch,appsync,pinpoint,cloudtrail,firehose,wafv2,elasticbeanstalk,organizations,datasync,mediastore]>=1.42.0",
+    "types-PyYAML>=6",
+    "types-requests>=2.32",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+
+[tool.mypy]
+strict = true
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = [
+    "test_all_services",
+    "test_multi_protocol",
+    "test_policy_enforcement",
+    "test_audit_logging",
+    "test_multi_policy",
+    "test_conditions",
+    "test_resource_policies",
+    "test_approval_webhook",
+    "test_forward_proxy",
+    "test_edge_cases",
+    "test_mock_sts",
+    "test_nanoidp_e2e",
+]
+# disable_error_code = ["attr-defined", "misc"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

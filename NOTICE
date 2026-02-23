@@ -1,0 +1,10 @@
+aws-guardrail
+Copyright 2026 Moriyoshi Koizumi
+
+This product includes software developed by Amazon.com, Inc.
+or its affiliates ("Amazon"), licensed under the Apache License,
+Version 2.0. The following components are included:
+
+  - AWS SDK API Models (_vendor/api-models-aws)
+    Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+    Licensed under the Apache License, Version 2.0.

@@ -1,0 +1,16 @@
+__pycache__/
+.idea/
+.vscode/
+.agents/tmp
+aws-guardrail
+ca.pem
+ca-key.pem
+*.pem
+*.pyc
+*.pyo
+config.yaml
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

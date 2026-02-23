@@ -1,0 +1,55 @@
+listen:
+  address: "127.0.0.1:8080"
+mode: "reverse"  # "forward" or "reverse"
+
+tls:  # required for forward mode (MITM interception)
+  caCertFile: "./ca.pem"
+  caKeyFile: "./ca-key.pem"
+  autoGenerate: false
+
+credentials:
+  mode: "inject"  # "inject" (required for reverse mode) or "passthrough" (forward mode only)
+
+policies:
+  deny-iam-write:
+    statements:
+      - sid: "deny-iam-write"
+        effect: "Deny"
+        actions: ["iam:Create*", "iam:Delete*", "iam:Put*"]
+        resources: ["*"]
+  region-restrict:
+    statements:
+      - sid: "region-restrict"
+        effect: "Deny"
+        actions: ["*"]
+        resources: ["*"]
+        conditions:
+          StringNotEquals:
+            "aws:RequestedRegion": ["ap-northeast-1"]
+  allow-reads:
+    statements:
+      - sid: "allow-reads"
+        effect: "Allow"
+        actions: ["ec2:Describe*", "s3:Get*", "s3:List*"]
+        resources: ["*"]
+      - sid: "approve-terminate"
+        effect: "RequireApproval"
+        actions: ["ec2:TerminateInstances", "ec2:StopInstances"]
+        resources: ["*"]
+  default:
+    denyMode: "forbid"
+    include:
+      - "deny-iam-write"
+      - "region-restrict"
+      - "allow-reads"
+
+usePolicy: "default"
+
+approval:
+  enabled: true
+  method: "terminal"
+  timeout: "30s"
+
+audit:
+  enabled: true
+  output: "stderr"

@@ -1,0 +1,157 @@
+package awsparse
+
+// FallbackResourceBindings provides hand-curated ARN bindings for major services
+// whose Smithy models lack aws.api#arn traits. Keyed by endpoint prefix, then action.
+var FallbackResourceBindings = map[string]map[string]ResourceBinding{
+	"s3": {
+		// Object operations — ARN: arn:aws:s3:::{Bucket}/{Key}
+		"GetObject":               {ARNTemplate: "{Bucket}/{Key}"},
+		"PutObject":               {ARNTemplate: "{Bucket}/{Key}"},
+		"DeleteObject":            {ARNTemplate: "{Bucket}/{Key}"},
+		"HeadObject":              {ARNTemplate: "{Bucket}/{Key}"},
+		"CopyObject":              {ARNTemplate: "{Bucket}/{Key}"},
+		"GetObjectAcl":            {ARNTemplate: "{Bucket}/{Key}"},
+		"PutObjectAcl":            {ARNTemplate: "{Bucket}/{Key}"},
+		"GetObjectTagging":        {ARNTemplate: "{Bucket}/{Key}"},
+		"PutObjectTagging":        {ARNTemplate: "{Bucket}/{Key}"},
+		"DeleteObjectTagging":     {ARNTemplate: "{Bucket}/{Key}"},
+		"UploadPart":              {ARNTemplate: "{Bucket}/{Key}"},
+		"CreateMultipartUpload":   {ARNTemplate: "{Bucket}/{Key}"},
+		"CompleteMultipartUpload": {ARNTemplate: "{Bucket}/{Key}"},
+		"AbortMultipartUpload":    {ARNTemplate: "{Bucket}/{Key}"},
+
+		// Bucket operations — ARN: arn:aws:s3:::{Bucket}
+		"ListObjectsV2":        {ARNTemplate: "{Bucket}"},
+		"ListObjects":          {ARNTemplate: "{Bucket}"},
+		"CreateBucket":         {ARNTemplate: "{Bucket}"},
+		"DeleteBucket":         {ARNTemplate: "{Bucket}"},
+		"HeadBucket":           {ARNTemplate: "{Bucket}"},
+		"GetBucketLocation":    {ARNTemplate: "{Bucket}"},
+		"GetBucketAcl":         {ARNTemplate: "{Bucket}"},
+		"PutBucketAcl":         {ARNTemplate: "{Bucket}"},
+		"GetBucketPolicy":      {ARNTemplate: "{Bucket}"},
+		"PutBucketPolicy":      {ARNTemplate: "{Bucket}"},
+		"DeleteBucketPolicy":   {ARNTemplate: "{Bucket}"},
+		"GetBucketTagging":     {ARNTemplate: "{Bucket}"},
+		"PutBucketTagging":     {ARNTemplate: "{Bucket}"},
+		"DeleteBucketTagging":  {ARNTemplate: "{Bucket}"},
+		"GetBucketVersioning":  {ARNTemplate: "{Bucket}"},
+		"PutBucketVersioning":  {ARNTemplate: "{Bucket}"},
+		"GetBucketEncryption":  {ARNTemplate: "{Bucket}"},
+		"PutBucketEncryption":  {ARNTemplate: "{Bucket}"},
+		"ListMultipartUploads": {ARNTemplate: "{Bucket}"},
+	},
+
+	"ec2": {
+		// Instance operations — multi-valued InstanceId.1, InstanceId.2, etc.
+		"TerminateInstances": {ARNTemplate: "instance/{InstanceId}",
+			Params: map[string]ParamSource{"InstanceId": {Name: "InstanceId", Location: "body"}}},
+		"StopInstances": {ARNTemplate: "instance/{InstanceId}",
+			Params: map[string]ParamSource{"InstanceId": {Name: "InstanceId", Location: "body"}}},
+		"StartInstances": {ARNTemplate: "instance/{InstanceId}",
+			Params: map[string]ParamSource{"InstanceId": {Name: "InstanceId", Location: "body"}}},
+		"RebootInstances": {ARNTemplate: "instance/{InstanceId}",
+			Params: map[string]ParamSource{"InstanceId": {Name: "InstanceId", Location: "body"}}},
+		"DescribeInstances": {ARNTemplate: "instance/{InstanceId}",
+			Params: map[string]ParamSource{"InstanceId": {Name: "InstanceId", Location: "body"}}},
+		"ModifyInstanceAttribute": {ARNTemplate: "instance/{InstanceId}",
+			Params: map[string]ParamSource{"InstanceId": {Name: "InstanceId", Location: "body"}}},
+
+		// Security group operations.
+		"AuthorizeSecurityGroupIngress": {ARNTemplate: "security-group/{GroupId}",
+			Params: map[string]ParamSource{"GroupId": {Name: "GroupId", Location: "body"}}},
+		"AuthorizeSecurityGroupEgress": {ARNTemplate: "security-group/{GroupId}",
+			Params: map[string]ParamSource{"GroupId": {Name: "GroupId", Location: "body"}}},
+		"RevokeSecurityGroupIngress": {ARNTemplate: "security-group/{GroupId}",
+			Params: map[string]ParamSource{"GroupId": {Name: "GroupId", Location: "body"}}},
+		"RevokeSecurityGroupEgress": {ARNTemplate: "security-group/{GroupId}",
+			Params: map[string]ParamSource{"GroupId": {Name: "GroupId", Location: "body"}}},
+		"DeleteSecurityGroup": {ARNTemplate: "security-group/{GroupId}",
+			Params: map[string]ParamSource{"GroupId": {Name: "GroupId", Location: "body"}}},
+	},
+
+	"iam": {
+		// Role operations.
+		"CreateRole":               {ARNTemplate: "role/{RoleName}"},
+		"DeleteRole":               {ARNTemplate: "role/{RoleName}"},
+		"GetRole":                  {ARNTemplate: "role/{RoleName}"},
+		"UpdateRole":               {ARNTemplate: "role/{RoleName}"},
+		"AttachRolePolicy":         {ARNTemplate: "role/{RoleName}"},
+		"DetachRolePolicy":         {ARNTemplate: "role/{RoleName}"},
+		"PutRolePolicy":            {ARNTemplate: "role/{RoleName}"},
+		"DeleteRolePolicy":         {ARNTemplate: "role/{RoleName}"},
+		"UpdateAssumeRolePolicy":   {ARNTemplate: "role/{RoleName}"},
+		"ListAttachedRolePolicies": {ARNTemplate: "role/{RoleName}"},
+		"ListRolePolicies":         {ARNTemplate: "role/{RoleName}"},
+
+		// User operations.
+		"CreateUser":               {ARNTemplate: "user/{UserName}"},
+		"DeleteUser":               {ARNTemplate: "user/{UserName}"},
+		"GetUser":                  {ARNTemplate: "user/{UserName}"},
+		"UpdateUser":               {ARNTemplate: "user/{UserName}"},
+		"AttachUserPolicy":         {ARNTemplate: "user/{UserName}"},
+		"DetachUserPolicy":         {ARNTemplate: "user/{UserName}"},
+		"PutUserPolicy":            {ARNTemplate: "user/{UserName}"},
+		"DeleteUserPolicy":         {ARNTemplate: "user/{UserName}"},
+		"CreateAccessKey":          {ARNTemplate: "user/{UserName}"},
+		"DeleteAccessKey":          {ARNTemplate: "user/{UserName}"},
+		"ListAccessKeys":           {ARNTemplate: "user/{UserName}"},
+		"ListAttachedUserPolicies": {ARNTemplate: "user/{UserName}"},
+		"ListUserPolicies":         {ARNTemplate: "user/{UserName}"},
+
+		// Policy operations.
+		"CreatePolicy": {ARNTemplate: "policy/{PolicyName}"},
+		"DeletePolicy": {ARNTemplate: "policy/{PolicyName}"},
+		"GetPolicy":    {ARNTemplate: "policy/{PolicyName}"},
+	},
+
+	"dynamodb": {
+		"GetItem":        {ARNTemplate: "table/{TableName}"},
+		"PutItem":        {ARNTemplate: "table/{TableName}"},
+		"DeleteItem":     {ARNTemplate: "table/{TableName}"},
+		"UpdateItem":     {ARNTemplate: "table/{TableName}"},
+		"Query":          {ARNTemplate: "table/{TableName}"},
+		"Scan":           {ARNTemplate: "table/{TableName}"},
+		"CreateTable":    {ARNTemplate: "table/{TableName}"},
+		"DeleteTable":    {ARNTemplate: "table/{TableName}"},
+		"DescribeTable":  {ARNTemplate: "table/{TableName}"},
+		"UpdateTable":    {ARNTemplate: "table/{TableName}"},
+		"BatchGetItem":   {ARNTemplate: "table/{TableName}"},
+		"BatchWriteItem": {ARNTemplate: "table/{TableName}"},
+	},
+
+	"sqs": {
+		// SQS uses QueueUrl — resolved specially in resource.go.
+		"SendMessage": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+		"ReceiveMessage": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+		"DeleteMessage": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+		"PurgeQueue": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+		"GetQueueAttributes": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+		"SetQueueAttributes": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+		"DeleteQueue": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+		"ChangeMessageVisibility": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+		"SendMessageBatch": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+		"DeleteMessageBatch": {ARNTemplate: "{QueueArn}",
+			Params: map[string]ParamSource{"QueueArn": {Name: "QueueUrl", Location: "body"}}},
+	},
+
+	"sns": {
+		// SNS uses TopicArn directly — pass-through ARN.
+		"Publish":                  {ARNTemplate: "{TopicArn}"},
+		"Subscribe":                {ARNTemplate: "{TopicArn}"},
+		"Unsubscribe":              {ARNTemplate: "{TopicArn}"},
+		"DeleteTopic":              {ARNTemplate: "{TopicArn}"},
+		"GetTopicAttributes":       {ARNTemplate: "{TopicArn}"},
+		"SetTopicAttributes":       {ARNTemplate: "{TopicArn}"},
+		"ListSubscriptionsByTopic": {ARNTemplate: "{TopicArn}"},
+	},
+}
